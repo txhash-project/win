@@ -6,19 +6,19 @@ if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdenti
 
 Clear-Host
 
-Write-Host "  _______  __  __   _   _    _    ____  _   _ " -ForegroundColor Cyan
-Write-Host " |__   __| \ \/ /  | | | |  / \  / ___|| | | |" -ForegroundColor Cyan
-Write-Host "    | |     \  /   | |_| | / _ \ \___ \| |_| |" -ForegroundColor Cyan
-Write-Host "    | |     /  \   |  _  |/ ___ \ ___) |  _  |" -ForegroundColor Cyan
-Write-Host "    |_|    /_/\_\  |_| |_/_/   \_\____/|_| |_|" -ForegroundColor Cyan
+Write-Host " ████████╗██╗  ██╗    ██╗  ██╗ █████╗ ███████╗██╗  ██╗ " -ForegroundColor Cyan
+Write-Host " ╚══██╔══╝╚██╗██╔╝    ██║  ██║██╔══██╗██╔════╝██║  ██║ " -ForegroundColor Cyan
+Write-Host "    ██║    ╚███╔╝     ███████║███████║███████╗███████║ " -ForegroundColor Cyan
+Write-Host "    ██║    ██╔██╗     ██╔══██║██╔══██║╚════██║██╔══██║ " -ForegroundColor Cyan
+Write-Host "    ██║   ██╔╝ ██╗    ██║  ██║██║  ██║███████║██║  ██║ " -ForegroundColor Cyan
+Write-Host "    ╚═╝   ╚═╝  ╚═╝    ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝ " -ForegroundColor Cyan
 Write-Host ""
-Write-Host "        --- Automation Installation ---       " -ForegroundColor Yellow
+Write-Host "           --- AUTOMATION INSTALLATION ---             " -ForegroundColor Yellow
 Write-Host ""
-
-Write-Host "==============================================" -ForegroundColor DarkGray
+Write-Host "=======================================================" -ForegroundColor DarkGray
 Write-Host " [1] Backup Driver ke Desktop"
 Write-Host " [2] Keluar"
-Write-Host "==============================================" -ForegroundColor DarkGray
+Write-Host "=======================================================" -ForegroundColor DarkGray
 Write-Host ""
 
 $pilihan = Read-Host "Pilih menu (1/2)"
@@ -31,14 +31,14 @@ if ($pilihan -eq '1') {
         New-Item -ItemType Directory -Path $backupDir | Out-Null
     }
 
-    Write-Host "`nMemulai proses backup driver ke: $backupDir" -ForegroundColor Cyan
-    Write-Host "Mohon tunggu, proses ini memakan waktu beberapa menit...`n" -ForegroundColor Yellow
+    Write-Host "`n[+] Memulai proses backup ke: $backupDir" -ForegroundColor Cyan
+    Write-Host "[+] Mengekstrak driver (Log ditampilkan di bawah)...`n" -ForegroundColor Yellow
     
     try {
-        Export-WindowsDriver -Online -Destination $backupDir | Out-Null
-        Write-Host "[+] Backup Selesai! Semua driver berhasil disalin ke folder." -ForegroundColor Green
+        Export-WindowsDriver -Online -Destination $backupDir | Select-Object ClassName, ProviderName, Date, Version | Format-Table -AutoSize
+        Write-Host "`n[+] Backup Selesai! Semua driver berhasil disalin ke folder $backupDir." -ForegroundColor Green
     } catch {
-        Write-Host "[-] Terjadi kesalahan saat melakukan backup." -ForegroundColor Red
+        Write-Host "`n[-] Terjadi kesalahan saat melakukan backup." -ForegroundColor Red
         Write-Host $_.Exception.Message -ForegroundColor Red
     }
 } else {
